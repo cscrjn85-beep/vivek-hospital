@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  patientName String
+  phone       String
+  email       String?
+  department  String
+  doctor      String
+  date        String
+  timeSlot    String   @default("Morning (10:00 AM - 1:00 PM)")
+  message     String?
+  status      String   @default("scheduled")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([phone])
+  @@index([date])
+}
